@@ -1,15 +1,20 @@
 import "./App.css";
-import { useState, useEffect } from "react";
+import "./finals-notice.css";
+import finalsNotice from "./content/finals-announcement.html?raw";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { PhotoCarousel2025 } from "./components/PhotoCarousel2025";
 import { DeadlineCountdown } from "./components/DeadlineCountdown";
 import {
   REGISTRATION_URL,
   RULES_PDF_URL,
   PROPOSAL_HTML_URL,
-  FINALS_NOTICE_URL,
 } from "./data/eventData";
 import tlfLogo from "./assets/image/TLF_Logo1.png";
 import hcLogo from "./assets/image/HC_Logo1.png";
+
+const finalsNoticeMarkup = {
+  __html: finalsNotice.replaceAll("%BASE_URL%", import.meta.env.BASE_URL),
+};
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
@@ -313,7 +318,7 @@ const notifications = [
     text: (
       <>
         決賽名單公布，正取 15 件、備取 5 件。
-        <a href={FINALS_NOTICE_URL} style={{ color: "#93ecec", textDecoration: "underline" }}>
+        <a href="#finals-announcement" style={{ color: "#93ecec", textDecoration: "underline" }}>
           查看完整名單、備取順位與參賽須知
         </a>
       </>
@@ -393,6 +398,12 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const isMobile = useIsMobile();
 
+  useLayoutEffect(() => {
+    // The browser can look for an incoming fragment before React mounts the notice.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target?.closest(".finals-announcement")) target.scrollIntoView();
+  }, []);
+
   const scrollToTabs = () => {
     const tabsSection = document.getElementById("tabs-section");
     if (tabsSection) {
@@ -455,6 +466,8 @@ function App() {
           </div>
         </section>
       </div>
+
+      <div dangerouslySetInnerHTML={finalsNoticeMarkup} />
 
       {/* 初賽截止倒數計時 */}
       <DeadlineCountdown />

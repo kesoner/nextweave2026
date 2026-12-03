@@ -1,0 +1,89 @@
+/* The date label sits inside the printed frame of the homepage's 16:9 poster. */
+.finals-poster-frame {
+  position: relative;
+  width: min(100%, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.finals-poster-frame span {
+  position: absolute;
+  inset: 58% 62.2% 32.8% 11%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(100deg, #001a3b, #010925 54%, #00142e);
+  color: #e0f4fc;
+  font-size: 3.05cqi;
+  line-height: 1;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.finals-poster .scroll-down { text-decoration: none; }
+.finals-announcement { scroll-margin-top: 1rem; }
+.finals-date { margin: .6rem 0 0; color: #d1d5db; }
+.finals-announcement .card-title { margin-top: 0; }
+.finals-announcement a, .finals-home-link { color: #91f5f5; text-underline-offset: .2em; }
+
+.finals-roster {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+.finals-roster .team { width: 35%; }
+.finals-roster .rank { width: 4.5rem; }
+.finals-roster tbody th {
+  background: #ffffff0d;
+  color: inherit;
+  font-weight: 600;
+}
+.finals-roster tbody :is(th, td) { text-align: start; }
+#alternates .finals-roster td:first-child { text-align: center; font-variant-numeric: tabular-nums; }
+
+.card .finals-timeline { padding: 0; list-style: none; }
+.finals-timeline .event { color: #fff; }
+.finals-milestone p { margin: .5rem 0 0; font-size: 1rem; text-align: start; }
+.finals-reminder { margin: 1.5rem 0 .75rem; }
+.finals-announcement a:focus-visible, .finals-poster a:focus-visible, .finals-home-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1025px) {
+  .finals-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .finals-timeline::before { left: calc(100% / 6); right: calc(100% / 6); }
+  .finals-milestone p { max-width: 31em; margin-inline: auto; }
+}
+
+@media (max-width: 1024px) {
+  .finals-timeline { gap: 0; }
+  .finals-timeline .timeline-item { padding: 0 0 1.4rem 1.5rem; }
+  .finals-timeline .timeline-item:last-child { padding-bottom: 0; }
+  .finals-timeline .timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: .35rem;
+    top: .8rem;
+    bottom: -.8rem;
+    border-left: 2px solid #fff;
+    transform: translateX(-1px);
+  }
+  .finals-timeline .timeline-content { grid-template-columns: 9.5rem minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .finals-poster { margin-top: 0; }
+  .finals-poster-frame { width: 100%; }
+  #finals-announcement { scroll-margin-top: calc(70px + .75rem); }
+}
+
+@media (max-width: 560px) {
+  .finals-roster .rank { width: 2.85rem; }
+  .finals-roster :is(th, td) { padding: .55rem .35rem; }
+  .finals-timeline .timeline-content { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .finals-timeline .date-block { flex-flow: row wrap; align-items: baseline; justify-content: start; gap: .4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finals-poster .scroll-down, .finals-announcement .hero { animation: none; }
+}

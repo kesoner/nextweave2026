@@ -295,7 +295,7 @@ body {
   color: #000;
 }
 
-#tabs-section h3 {
+#tabs-section h3, .finals-title {
   text-align: center;
   font-size: clamp(1.65rem, 4.25vw, 3.5rem);
   line-height: 1.2;
