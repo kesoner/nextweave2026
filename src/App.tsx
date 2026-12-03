@@ -13,7 +13,7 @@ import tlfLogo from "./assets/image/TLF_Logo1.png";
 import hcLogo from "./assets/image/HC_Logo1.png";
 
 const finalsNoticeMarkup = {
-  __html: finalsNotice.replaceAll("%BASE_URL%", import.meta.env.BASE_URL),
+  __html: finalsNotice,
 };
 
 function useIsMobile() {

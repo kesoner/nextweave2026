@@ -1,3 +1,12 @@
+/* Heading subset of LXGW WenKai TC Medium. The font license is in public/fonts. */
+@font-face {
+  font-family: "NextWave Notice Display";
+  src: url("/fonts/nextwave-notice-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* The date label sits inside the printed frame of the homepage's 16:9 poster. */
 .finals-poster-frame {
   position: relative;
@@ -20,55 +29,220 @@
 }
 
 .finals-poster .scroll-down { text-decoration: none; }
-.finals-announcement { scroll-margin-top: 1rem; }
+
+.finals-announcement {
+  --finals-mint: #b1f0ea;
+  --finals-rule: rgb(208 220 225 / 17%);
+  scroll-margin-top: 1rem;
+}
+
+.finals-announcement :is(h1, h2, h3) {
+  font-family: "NextWave Notice Display", "BiauKai", "DFKai-SB", serif;
+  font-weight: 500;
+  letter-spacing: .045em;
+}
+
+.finals-announcement .finals-title {
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1.25;
+  color: #bafaf4;
+  text-shadow: 0 2px 14px rgb(76 228 221 / 19%);
+}
+
+.finals-title span { display: inline-block; }
 .finals-date { margin: .6rem 0 0; color: #d1d5db; }
-.finals-announcement .card-title { margin-top: 0; }
-.finals-announcement a, .finals-home-link { color: #91f5f5; text-underline-offset: .2em; }
+.finals-announcement .card-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.3;
+  color: var(--finals-mint);
+}
+
+.finals-home-link { color: #91f5f5; text-underline-offset: .2em; }
+.finals-roster-note { color: #e0e8ed; margin: 0 0 1rem; font-size: 1rem; }
+
+.finals-table-frame {
+  overflow: hidden;
+  border: 1px solid var(--finals-rule);
+  border-radius: 1rem;
+  background: rgb(21 30 39 / 80%);
+}
 
 .finals-roster {
+  --project-width: 62%;
+  --rank-width: 4.5rem;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
+  font-size: 1rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
-  margin-bottom: 0;
 }
-.finals-roster .team { width: 35%; }
-.finals-roster .rank { width: 4.5rem; }
-.finals-roster tbody th {
-  background: #ffffff0d;
-  color: inherit;
-  font-weight: 600;
-}
-.finals-roster tbody :is(th, td) { text-align: start; }
-#alternates .finals-roster td:first-child { text-align: center; font-variant-numeric: tabular-nums; }
 
-.card .finals-timeline { padding: 0; list-style: none; }
-.finals-timeline .event { color: #fff; }
-.finals-milestone p { margin: .5rem 0 0; font-size: 1rem; text-align: start; }
-.finals-reminder { margin: 1.5rem 0 .75rem; }
-.finals-announcement a:focus-visible, .finals-poster a:focus-visible, .finals-home-link:focus-visible {
+.finals-roster .project { width: var(--project-width); }
+.finals-roster .rank { width: var(--rank-width); }
+.finals-roster :is(th, td) {
+  padding: .7rem clamp(.65rem, 2vw, 1.4rem);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.finals-roster thead th {
+  background: rgb(139 169 178 / 19%);
+  color: #d6f2ef;
+  font-size: .93rem;
+  font-weight: 650;
+  letter-spacing: .045em;
+}
+.finals-roster tbody th { font-weight: 600; }
+.finals-roster tbody :is(th, td) { border-top: 1px solid rgb(219 230 235 / 12%); }
+.finals-roster tbody tr:nth-child(even) { background: rgb(223 234 240 / 3.5%); }
+.finals-roster-ranked tr > :first-child {
+  padding-inline: .25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.finals-roster-ranked tbody td:first-child { color: var(--finals-mint); font-weight: 650; }
+
+.finals-schedule-heading { text-align: center; }
+.finals-schedule-heading .card-title { margin-bottom: .25rem; }
+.finals-schedule-heading p { margin: 0; font-size: .9rem; color: #c6d1d8; }
+
+.card .finals-schedule {
+  --step-gap: clamp(.8rem, 1.6vw, 1.25rem);
+  --pin-x: .35rem;
+  --pin-y: 1.7rem;
+  --rail: rgb(171 218 215 / 43%);
+  display: grid;
+  gap: var(--step-gap);
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.finals-step {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: 1.35rem;
+  background: linear-gradient(var(--rail), var(--rail)) var(--pin-x) var(--pin-y) / 1rem 1px no-repeat;
+}
+.finals-step::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: .62rem;
+  height: .62rem;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: 2px solid #b6f1eb;
+  border-radius: 50%;
+  background: #47636b;
+}
+.finals-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: 1px;
+  height: calc(100% + var(--step-gap));
+  background: var(--rail);
+}
+
+.finals-step-panel {
+  box-sizing: border-box;
+  height: 100%;
+  padding: clamp(.85rem, 1.6vw, 1.2rem);
+  border: 1px solid var(--finals-rule);
+  border-radius: .9rem;
+  background: linear-gradient(135deg, rgb(48 61 72 / 90%), rgb(23 35 45 / 85%));
+}
+
+.finals-when, .finals-day { display: flex; align-items: baseline; }
+.finals-when {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .6rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--finals-rule);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.finals-day {
+  gap: .45rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 700;
+  color: var(--finals-mint);
+}
+.finals-day span, .finals-hours {
+  font-size: .9rem;
+  font-weight: 500;
+  color: #d3dce1;
+  white-space: nowrap;
+}
+.finals-step h3 {
+  margin: .65rem 0 .45rem;
+  font-size: clamp(1.27rem, 1.65vw, 1.5rem);
+  line-height: 1.4;
+  color: #f3faf9;
+}
+.finals-step p, .finals-reminder p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.finals-step p { color: #dce4ea; }
+.finals-step p + p { margin-top: .5rem; }
+.finals-step strong { color: #fff; }
+
+.finals-reminder {
+  padding: .85rem clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid rgb(233 235 237 / 29%);
+  border-radius: .9rem;
+  background: linear-gradient(115deg, rgb(113 116 120 / 50%), rgb(62 65 70 / 69%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #f0f1f2;
+}
+.finals-reminder strong {
+  color: white;
+  background: rgb(238 240 243 / 13%);
+  padding-inline: .16em;
+  border-radius: .2em;
+  white-space: nowrap;
+}
+.finals-reminder p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .45rem;
+}
+.finals-reminder p > span {
+  min-width: 0;
+  max-width: 100%;
+  text-wrap: pretty;
+}
+
+.finals-poster a:focus-visible, .finals-home-link:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 4px;
 }
 
 @media (min-width: 1025px) {
-  .finals-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .finals-timeline::before { left: calc(100% / 6); right: calc(100% / 6); }
-  .finals-milestone p { max-width: 31em; margin-inline: auto; }
-}
-
-@media (max-width: 1024px) {
-  .finals-timeline { gap: 0; }
-  .finals-timeline .timeline-item { padding: 0 0 1.4rem 1.5rem; }
-  .finals-timeline .timeline-item:last-child { padding-bottom: 0; }
-  .finals-timeline .timeline-item:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    left: .35rem;
-    top: .8rem;
-    bottom: -.8rem;
-    border-left: 2px solid #fff;
-    transform: translateX(-1px);
+  .card .finals-schedule {
+    --pin-x: 50%;
+    --pin-y: .35rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .finals-timeline .timeline-content { grid-template-columns: 9.5rem minmax(0, 1fr); }
+  .finals-step {
+    display: grid;
+    padding: 1.25rem 0 0;
+    background-size: 1px calc(1.25rem - var(--pin-y));
+  }
+  .finals-step:not(:last-child)::after { width: calc(100% + var(--step-gap)); height: 1px; }
 }
 
 @media (max-width: 768px) {
@@ -78,10 +252,8 @@
 }
 
 @media (max-width: 560px) {
-  .finals-roster .rank { width: 2.85rem; }
-  .finals-roster :is(th, td) { padding: .55rem .35rem; }
-  .finals-timeline .timeline-content { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
-  .finals-timeline .date-block { flex-flow: row wrap; align-items: baseline; justify-content: start; gap: .4rem; }
+  .finals-roster { --project-width: 51%; --rank-width: 2.5rem; }
+  .finals-roster :is(th, td) { padding: .6rem .45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
