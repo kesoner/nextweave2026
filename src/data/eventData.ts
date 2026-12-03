@@ -10,6 +10,7 @@ const BASE = import.meta.env.BASE_URL.endsWith("/")
 
 export const RULES_PDF_URL = `${BASE}NextWave_AI法創黑客松_簡章.pdf`;
 export const PROPOSAL_HTML_URL = `${BASE}proposal.html`;
+export const FINALS_NOTICE_URL = `${BASE}announcements/2026-12-03-finals.html`;
 export const PROPOSAL_ODT_URL = `${BASE}2026年NextWave競賽提案書.odt`;
 
 // 初賽（報名與初賽檔案繳交）截止時間，以台灣時間計算

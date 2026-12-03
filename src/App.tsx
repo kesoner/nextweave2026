@@ -6,6 +6,7 @@ import {
   REGISTRATION_URL,
   RULES_PDF_URL,
   PROPOSAL_HTML_URL,
+  FINALS_NOTICE_URL,
 } from "./data/eventData";
 import tlfLogo from "./assets/image/TLF_Logo1.png";
 import hcLogo from "./assets/image/HC_Logo1.png";
@@ -307,6 +308,17 @@ const PrizeSection = () => (
 );
 
 const notifications = [
+  {
+    date: "2026/12/03",
+    text: (
+      <>
+        決賽名單公布，正取 15 件、備取 5 件。
+        <a href={FINALS_NOTICE_URL} style={{ color: "#93ecec", textDecoration: "underline" }}>
+          查看完整名單、備取順位與參賽須知
+        </a>
+      </>
+    ),
+  },
   { date: "2026/10/15", text: "NextWave：AI法創黑客松正式開放線上報名！" },
   { date: "2026/10/15", text: "官方競賽簡章與線上提案書規範已開放查閱，請參賽隊伍詳閱規範。" },
   { date: "2026/10/15", text: "初賽企劃書繳件截止時間為 11/30 (一) 23:59，逾期不予受理。" },
